@@ -1,0 +1,106 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Management System</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+    <!-- Navbar -->
+
+    <div class="navbar">
+        <div class="logo">
+            🎓 Student Management System
+        </div>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/add/">Add Student</a>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+
+    <div class="hero">
+
+        <h1>Welcome Back!</h1>
+
+        <p>Manage your student records efficiently.</p>
+
+        <div class="cards">
+
+            <div class="card">
+                <h2>Total Students</h2>
+                <p>{{ students|length }}</p>
+            </div>
+
+            <div class="card">
+                <h2>Courses</h2>
+                <p>B Tech</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Table Section -->
+
+    <div class="table-container">
+
+        <div class="table-header">
+
+            <h2>Student Records</h2>
+
+            <a href="/add/" class="add-btn">
+                + Add New Student
+            </a>
+
+        </div>
+
+        <table>
+
+            <tr>
+                <th>#</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Course</th>
+                <th>Actions</th>
+            </tr>
+
+            {% for student in students %}
+
+            <tr>
+                <td>{{ forloop.counter }}</td>
+                <td>{{ student.name }}</td>
+                <td>{{ student.email }}</td>
+                <td>{{ student.course }}</td>
+
+                <td>
+                    <button class="action-btn edit">
+                        Edit
+                    </button>
+
+                    <button class="action-btn delete">
+                        Delete
+                    </button>
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+    <!-- Footer -->
+
+    <div class="footer">
+        © 2025 Student Management System
+    </div>
+
+</body>
+</html>
